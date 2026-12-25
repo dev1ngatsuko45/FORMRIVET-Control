@@ -65,7 +65,7 @@ FORMRIVET-Control/
 
 ## Quellen und Lizenzhinweise
 
-FORMRIVET ist ein unabhängiges DIY-Projekt und kein offizielles Produkt von Anycubic, Rinkhals, Spoolman oder SpoolKid. Der Firmware-Unterbau stammt aus [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32). Die upstream-Lizenztexte in den Quellordnern gelten unverändert; weitere Informationen: [Herkunft & Weitergabe](FORMRIVET-Control-GitHub-RC1.zip). Die jeweiligen eigenständigen Projekte sind über ihre offiziellen Quellen verlinkt. Eine Lizenzentscheidung für die neuen FORMRIVET-Anteile wird gesondert dokumentiert.
+FORMRIVET ist ein unabhängiges DIY-Projekt und kein offizielles Produkt von Anycubic, Rinkhals, Spoolman oder SpoolKid. Der Firmware-Unterbau stammt aus [XiaoZhi ESP32](https://github.com/78/xiaozhi-esp32). Die upstream-Lizenztexte in den Quellordnern gelten unverändert; weitere Informationen: [Herkunft & Weitergabe](FORMRIVET-Control-GitHub-RC1.zip). Die jeweiligen eigenständigen Projekte sind über ihre offiziellen Quellen verlinkt. **Eigene FORMRIVET-Bestandteile: nur nicht-kommerziell** — Software unter PolyForm Noncommercial 1.0.0, Guide und CAD unter CC BY-NC 4.0. Details und offizielle Lizenztexte: [LICENSE.md](LICENSE.md). Fremdlizenzen bleiben unverändert.
 
 ## Status und Feedback
 

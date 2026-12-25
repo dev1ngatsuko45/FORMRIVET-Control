@@ -7,3 +7,5 @@ Der Verlauf dokumentiert die technischen Meilensteine, nicht eine rekonstruierte
 - **R3 (experimentell):** HX711-Tara/Kalibrierlogik und BLE-Nachrichten ergänzt. Reale Waage und SpoolKid-Verbindung noch nicht nachgewiesen.
 - **RC1 – 25.12.2026:** Konfiguration neutralisiert, R2/R3-Host-Tests dokumentiert, Gehäuse digital validiert und geslicet, deutsche Anleitung und Spoolman-Vorlage ergänzt. Keine fertigen Flash-BINs und keine Web-App-Quellen enthalten.
 - **Geplant:** veröffentlichbare Web-App + Gateway, unabhängiger ESP-IDF-Build und praktische Tests am Referenzboard; erst nach Prüfung separat als neuer Release-Kandidat.
+
+- **RC1 Lizenz-Update:** Eigene Software unter PolyForm Noncommercial 1.0.0; Dokumentation und CAD unter CC BY-NC 4.0. Fremdlizenzen unverändert; keine Funktionsänderung.

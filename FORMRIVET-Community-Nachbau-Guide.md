@@ -324,10 +324,10 @@ Wer keine Fernverbindung braucht, kann dieses Modul vollständig auslassen und i
 | Web-App/Gateway | 16 automatisierte Mock-/Sicherheitstests bestanden, private Standardwerte entfernt | Export, lokaler HTTPS-End-to-End-Test; nicht enthalten |
 | Spoolman | Neutrale YAML-Startvorlage syntaktisch überprüft | Neuinstallation auf eigener Infrastruktur |
 
-**Nicht als flash-ready oder vollständiges öffentliches Software-Release bezeichnen.** Das Paket ist zur privaten Review und für den dokumentierten eigenen Aufbau gedacht. Die Standardkomponenten der verlinkten Eigenprojekte können unabhängig genutzt werden.
+**Nicht als flash-ready oder vollständiges öffentliches Software-Release bezeichnen.** Das Paket ist als Community-Quellcode-Release-Kandidat für nicht-kommerzielle Nachbauten gedacht. Die Standardkomponenten der verlinkten Eigenprojekte können unabhängig genutzt werden.
 
 **Vor dem Veröffentlichen:** Nur die separat bereitgestellten Release-Dateien weitergeben. Nicht die eigene `.env`, Routerdaten, Drucker-IP, WLAN-Namen, NVS-Inhalte, Gerätesicherungen, Spoolman-Datenbank, Zugangsdaten, Logs, Zertifikatsschlüssel oder den Tunnel der eigenen Installation hochladen.
 
-**Lizenz:** Die beigefügten Lizenz- und Urheberhinweise der jeweiligen Komponenten gelten weiterhin. Die upstream-Projekte werden nicht als eigene Erfindung ausgegeben. Vor einer öffentlichen Veröffentlichung die mitgelieferten Lizenzhinweise und die Rechte an den Originalkomponenten beachten. Es wird keine Lizenz an nicht freigegebenen Drittanbieterdateien behauptet.
+**Lizenz:** Eigene FORMRIVET-Softwareanteile stehen unter der [PolyForm Noncommercial 1.0.0](https://github.com/polyformproject/polyform-licenses/blob/1.0.0/PolyForm-Noncommercial-1.0.0.md); eigene Dokumentation, Bilder und CAD-Dateien unter [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.de). Ausschließlich nicht-kommerzielle Nutzung der eigenen Bestandteile; die Lizenz- und Urheberhinweise sämtlicher fremder Bestandteile gelten unverändert (z. B. XiaoZhi-Upstream unter MIT). Details in `LICENSE.md`.
 
 **Ressourcen:** Direkte Projekt-, Installations-, Hardware-, Kaufbeispiel- und Downloadlinks stehen im zugehörigen Abschnitt. Hilfe bei der Installation: zunächst die zum jeweiligen Baustein gehörende README lesen. Es gibt keine öffentlich freigegebene private Installation oder Zugangsdaten in diesem Paket.
