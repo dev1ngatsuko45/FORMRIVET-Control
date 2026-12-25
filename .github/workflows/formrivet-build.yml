@@ -1,0 +1,80 @@
+name: FORMRIVET ESP32-S3 build validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: formrivet-public-build-validation
+  cancel-in-progress: false
+jobs:
+  firmware:
+    name: ${{ matrix.variant }} — cross-build only
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [R2-Standard, R3-HX711-Experimentell]
+    steps:
+      - name: Fetch released source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: v0.1.0-rc.1
+          persist-credentials: false
+      - name: Check archive and extract source into isolated working folder
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          python3 -m zipfile -t FORMRIVET-Control-GitHub-RC1.zip
+          mkdir -p build-work
+          python3 -m zipfile -e FORMRIVET-Control-GitHub-RC1.zip build-work
+          cd build-work/FORMRIVET-Control
+          sha256sum -c SHA256SUMS.txt --quiet
+      - name: Build with pinned official ESP-IDF image (no device attached)
+        shell: bash
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          mkdir -p build-result
+          docker run --rm --platform linux/amd64 \
+            -e VARIANT="$VARIANT" \
+            -v "$PWD/build-work:/work" \
+            -v "$PWD/build-result:/result" \
+            espressif/idf:v6.0.1@sha256:979f1d95589f70ac0ecf991f324cbc1b84bc8684397f95c864b738d4395b6ada \
+            bash -c 'set -euo pipefail; cd "/work/FORMRIVET-Control/FORMRIVET-Firmware-Community/$VARIANT"; test "$(idf.py --version)" = "ESP-IDF v6.0.1"; python3 configure.py --offline; grep -F "spoolman_ipv4[] = \"\"" xiaozhi-esp32-2.6.0/components/formrivet_filament/include/formrivet_local_config.hpp; grep -F "weather_enabled = false" xiaozhi-esp32-2.6.0/components/formrivet_filament/include/formrivet_local_config.hpp; bash BUILD.sh; python3 verify_build.py | tee /result/image-report.json'
+      - name: Check verified image report (no hardware verification)
+        env:
+          VARIANT: ${{ matrix.variant }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil
+          p=pathlib.Path('build-result/image-report.json')
+          r=json.loads(p.read_text())
+          assert r['chip']=='esp32s3' and r['hardware_verified'] is False
+          assert 100000 < r['bytes'] <= r['capacity']
+          print(json.dumps(r,indent=2))
+          src=pathlib.Path('build-work/FORMRIVET-Control/FORMRIVET-Firmware-Community')/os.environ['VARIANT']/'xiaozhi-esp32-2.6.0/build-formrivet'
+          src=src.resolve(); out=pathlib.Path('build-result')
+          files={}
+          for address,name in r['flash_segments'].items():
+              rel=pathlib.PurePosixPath(name)
+              assert not rel.is_absolute() and '..' not in rel.parts and rel.suffix=='.bin'
+              binfile=(src/pathlib.Path(rel)).resolve(); assert binfile.is_relative_to(src) and binfile.is_file()
+              data=binfile.read_bytes()
+              assert not re.search(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|github_pat_[A-Za-z0-9_]{30,}|gh[pousr]_[A-Za-z0-9_]{20,}|AKIA[A-Z0-9]{16}|sk-[A-Za-z0-9_-]{20,}',data),'Potential embedded secret; candidate withheld'
+              dst=out/'flash-segments'/pathlib.Path(rel);dst.parent.mkdir(parents=True,exist_ok=True); dst.write_bytes(data)
+              files[address]={'file':dst.relative_to(out).as_posix(),'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+          (out/'FLASH-MANIFEST.json').write_text(json.dumps({'chip':'esp32s3','build_variant':os.environ['VARIANT'],'source_ref':'v0.1.0-rc.1','hardware_verified':False,'flash_segments':files},indent=2))
+          shutil.copyfile('build-work/FORMRIVET-Control/LICENSE.md',out/'LICENSE.md')
+          (out/'NOT-HARDWARE-TESTED.txt').write_text('Compile-only ESP32-S3 candidate; not hardware-tested or a production firmware release. Use the exact supported board, make a backup first, avoid live devices and verify the source guide and compatible partition layout. R3 HX711 remains experimental. Do not treat this artifact as calibrated or tested on a physical device. No upload or flash command is performed by CI.\n')
+          PY
+      - name: Save compile-verified candidate for validation (not a production release)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ matrix.variant }}-COMPILE-ONLY-NOT-HARDWARE-TESTED
+          path: build-result/
+          if-no-files-found: error
+          retention-days: 1
