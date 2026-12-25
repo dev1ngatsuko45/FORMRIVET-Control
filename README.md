@@ -8,6 +8,15 @@
 
 > **RC1 – Quellcode-Vorabversion:** Firmware R2/R3, Gehäuse und Spoolman-Vorlage. Kein universeller Flash-Build, keine freigegebene HX711-BLE-Kalibrierung, noch kein Web-App-Quellpaket. Keine Daten oder Zugänge einer bestehenden Installation. Die Anleitung benennt den Prüfstand je Funktion.
 
+## Ergänzende Qualitätssicherung (RC2 in Arbeit)
+
+1. Lade das RC1-Nachbaupaket oben herunter und entpacke es.
+2. Lade die **[QA-Ergänzung (.zip)](FORMRIVET-RC2-QA-Ergaenzung.zip)** herunter. Sie enthält reproduzierbare Regressionstests, Prüfprotokolle, Archivprüfer, Web-App-Setup und eine Hardware-Abnahme-Checkliste. Entpacke die ergänzenden Verzeichnisse in den RC1-Projektordner; siehe `qa/README.md`.
+3. Beide Firmwarevarianten wurden mit ESP-IDF 6.0.1 erfolgreich kompiliert und passen in die ESP32-S3-App-Partition. Der erste CI-Lauf hielt die BIN-Dateien wegen eines Credential-Signals zurück. Der [aktuelle Build- und Sicherheitsprüfstand](https://github.com/dev1ngatsuko45/FORMRIVET-Control/actions/workflows/formrivet-build.yml) ist hier nachvollziehbar. Kein freigegebener, hardwaregeprüfter Flash-Build.
+4. 20 Python-Testmethoden, portable UI-Tests für R2/R3, ACE-/Spoolman-Tests und R3-HX711-Logik bestanden. Der vollständige Web-App-Quellcode, HTTPS-End-to-End-Test und reale Hardware-Abnahme stehen noch aus.
+
+**Netzsicherheit:** R2/R3 nutzen lokales VNC/RFB ohne eigene Anmeldung und Verschlüsselung sowie lokale HTTP-Dienste. Nur im vertrauenswürdigen, möglichst isolierten LAN betreiben; keine direkte Internetfreigabe. Die Prüfungen sind keine vollständige Sicherheitszertifizierung.
+
 ## Was macht das Projekt?
 
 - ESP32-S3-Touchdisplay: Druckfortschritt, Temperaturen, Originaldisplay über Rinkhals, Filamentdaten, Uhr, Timer/Wecker, Radio, optional Wetter und Sprache.
