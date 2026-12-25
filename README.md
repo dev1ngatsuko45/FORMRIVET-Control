@@ -2,18 +2,18 @@
 
 **Ein modulares DIY-Kontrollzentrum für den 3D-Drucker und die Filamentverwaltung.**
 
-[Nachbau-Anleitung (PDF)](FORMRIVET-Community-Nachbau-Guide.pdf) · [Anleitung im Browser](FORMRIVET-Community-Nachbau-Guide.md) · [Aktueller Prüfstand](RELEASE-PRUEFUNG.md) · [Änderungen](CHANGELOG.md)
+**[Komplettes RC2-Nachbaupaket herunterladen (.zip)](https://github.com/dev1ngatsuko45/FORMRIVET-Control/releases/download/v0.1.0-rc.2/FORMRIVET-Control-Community-RC2.zip)** · [Release RC2 und Einzeldownloads](https://github.com/dev1ngatsuko45/FORMRIVET-Control/releases/tag/v0.1.0-rc.2) · [Aktualisierte Anleitung im Browser](FORMRIVET-Community-Nachbau-Guide-RC2.md)
 
-**[Komplettes RC1-Nachbaupaket herunterladen (.zip)](FORMRIVET-Control-GitHub-RC1.zip)** — enthält den Firmware-Quellcode R2/R3, die CAD- und Druckdateien, Spoolman-Vorlage und sämtliche komponentenspezifischen Anleitungen. Entpacke die ZIP vor Installation.
+> **RC2 – Community-Vorabversion:** Firmware R2/R3 einschließlich kompilierten, nicht hardwaregeprüften Kandidaten, Gehäuse, Spoolman-Vorlage, Web-App/Gateway und Ergänzungsprüfungen. Keine Daten oder Zugänge einer bestehenden Installation. Die Anleitung benennt den Prüfstand je Funktion.
 
-> **RC1 – Quellcode-Vorabversion:** Firmware R2/R3, Gehäuse und Spoolman-Vorlage. Kein universeller Flash-Build, keine freigegebene HX711-BLE-Kalibrierung, noch kein Web-App-Quellpaket. Keine Daten oder Zugänge einer bestehenden Installation. Die Anleitung benennt den Prüfstand je Funktion.
+## Schnellstart
 
-## Ergänzende Qualitätssicherung (RC2 in Arbeit)
+1. Komplettes RC2-Paket herunterladen und `START-HIER-RC2.md` öffnen. Die Teilarchive sind enthalten und zusätzlich einzeln in der Release-Seite verfügbar.
+2. In der aktualisierten Anleitung stehen Hardware, Einkaufsliste mit direkten Links, Rinkhals, Spoolman, SpoolKid, beide Waagenwege und Web-App chronologisch erklärt.
+3. Beide Firmwarevarianten wurden mit ESP-IDF 6.0.1 erfolgreich kompiliert, strukturell geprüft und passen in die ESP32-S3-App-Partition. [Erfolgreicher CI-Lauf 2/2](https://github.com/dev1ngatsuko45/FORMRIVET-Control/actions/runs/51805833418); Original-Archiv-SHAs und 10/10 Segment-SHAs stimmen. Kein freigegebener, hardwaregeprüfter Flash-Build.
+4. 20 Python-Testmethoden, portable UI-/ACE-/Spoolman-/HX711-Hosttests und cJSON-Tests bestanden. Web-App/Gateway: 17/17 automatisierte Tests einschließlich lokalem HTTPS-End-to-End-Test mit synthetischen Geräten. Physische Hardware-Abnahme und echter Fernzugriff bleiben offen.
 
-1. Lade das RC1-Nachbaupaket oben herunter und entpacke es.
-2. Lade die **[QA-Ergänzung (.zip)](FORMRIVET-RC2-QA-Ergaenzung.zip)** herunter. Sie enthält reproduzierbare Regressionstests, Prüfprotokolle, Archivprüfer, Web-App-Setup und eine Hardware-Abnahme-Checkliste. Entpacke die ergänzenden Verzeichnisse in den RC1-Projektordner; siehe `qa/README.md`.
-3. Beide Firmwarevarianten wurden mit ESP-IDF 6.0.1 erfolgreich kompiliert und passen in die ESP32-S3-App-Partition. Der erste CI-Lauf hielt die BIN-Dateien wegen eines Credential-Signals zurück. Der [aktuelle Build- und Sicherheitsprüfstand](https://github.com/dev1ngatsuko45/FORMRIVET-Control/actions/workflows/formrivet-build.yml) ist hier nachvollziehbar. Kein freigegebener, hardwaregeprüfter Flash-Build.
-4. 20 Python-Testmethoden, portable UI-Tests für R2/R3, ACE-/Spoolman-Tests und R3-HX711-Logik bestanden. Der vollständige Web-App-Quellcode, HTTPS-End-to-End-Test und reale Hardware-Abnahme stehen noch aus.
+Das [unveränderte RC1-Paket](FORMRIVET-Control-GitHub-RC1.zip), die [historische RC1-PDF](FORMRIVET-Community-Nachbau-Guide.pdf) sowie die [QA-Ergänzung](FORMRIVET-RC2-QA-Ergaenzung.zip) bleiben als Grundlage und Referenz verfügbar.
 
 **Netzsicherheit:** R2/R3 nutzen lokales VNC/RFB ohne eigene Anmeldung und Verschlüsselung sowie lokale HTTP-Dienste. Nur im vertrauenswürdigen, möglichst isolierten LAN betreiben; keine direkte Internetfreigabe. Die Prüfungen sind keine vollständige Sicherheitszertifizierung.
 
@@ -23,20 +23,20 @@
 - Spoolman als zentrale Filamentverwaltung; optional SpoolKid für iPhone und NFC.
 - Druckbares 4-Zoll-Gehäuse inklusive STEP, STL und 3MF.
 - Zwei optionale Waagenwege: integrierter HX711 (experimenteller R3-Stand) oder eigenständige SpoolmanScale.
-- Perspektivisch: mobiles Dashboard mit eigenem abgesichertem Gateway. Der Export ist noch nicht verfügbar.
+- Optional: mobiles Dashboard mit eigenem abgesichertem Gateway, neutraler Quellstand und Testanleitung in RC2.
 
 ## So baust du es nach – in dieser Reihenfolge
 
 | Schritt | Aufgabe | Anleitung / Material |
 |---|---|---|
-| 0 | Einkaufsliste und Kompatibilität | [Kompletter Guide](FORMRIVET-Community-Nachbau-Guide.md#2-einkaufsliste), [Referenzdisplay-Datenblatt](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display), [Bezugsmöglichkeit](https://www.benselectronics.nl/products/esp32-s3-4-inch-ips-touch-display-module-es3c40p) |
-| 1 | Drucker sichern, Rinkhals installieren und lokal testen | [Rinkhals-Anleitung](https://rinkhals-community.github.io/Rinkhals/), [Rinkhals-Releases](https://github.com/rinkhals-community/Rinkhals/releases), [Guide: Rinkhals](FORMRIVET-Community-Nachbau-Guide.md#3-drucker-rinkhals-vorbereiten) |
+| 0 | Einkaufsliste und Kompatibilität | [Kompletter Guide](FORMRIVET-Community-Nachbau-Guide-RC2.md#2-einkaufsliste), [Referenzdisplay-Datenblatt](https://www.lcdwiki.com/4.0inch_ESP32-S3_Display), [Bezugsmöglichkeit](https://www.benselectronics.nl/products/esp32-s3-4-inch-ips-touch-display-module-es3c40p) |
+| 1 | Drucker sichern, Rinkhals installieren und lokal testen | [Rinkhals-Anleitung](https://rinkhals-community.github.io/Rinkhals/), [Rinkhals-Releases](https://github.com/rinkhals-community/Rinkhals/releases), [Guide: Rinkhals](FORMRIVET-Community-Nachbau-Guide-RC2.md#3-drucker-rinkhals-vorbereiten) |
 | 2 | Spoolman einrichten und eine Testrolle anlegen | [Startvorlage](FORMRIVET-Control-GitHub-RC1.zip), [Spoolman-Projekt](https://github.com/Donkie/Spoolman), [Installationsanleitung](https://github.com/Donkie/Spoolman/wiki/Installation), [SpoolKid](https://github.com/marko-p/SpoolKid) |
 | 3 | ESP32-S3 vorbereiten, R2 bauen, auf separatem kompatiblem Gerät prüfen | [Firmware und Build-Anleitung](FORMRIVET-Control-GitHub-RC1.zip), [ESP-IDF](https://developer.espressif.com/esp-idf/), [Prüfbericht](FORMRIVET-Control-GitHub-RC1.zip) |
 | 4 | Gehäuse drucken und spannungsfrei montieren | [Gehäuse-README](FORMRIVET-Control-GitHub-RC1.zip), [3MF](FORMRIVET-Control-GitHub-RC1.zip), [Montage-PDF](FORMRIVET-Control-GitHub-RC1.zip) |
 | 5 | Optional: eine der zwei Waagen wählen | [Waagenvergleich](#zwei-optionale-waagen), [HX711-Experiment](FORMRIVET-Control-GitHub-RC1.zip), [SpoolmanScale](https://github.com/Niko11111/SpoolmanScale) |
-| 6 | Optional: Web-App und Gateway | [Architektur und Sicherheitsanforderungen](FORMRIVET-Community-Nachbau-Guide.md#6-optional-mobiles-dashboard); **Quelle noch ausstehend** |
-| 7 | Abnahme und Fehlersuche | [Testliste](FORMRIVET-Community-Nachbau-Guide.md#7-checkliste-und-hilfe-bei-problemen), [Sicherheit](SECURITY.md) |
+| 6 | Optional: Web-App und Gateway | [Architektur und Sicherheitsanforderungen](FORMRIVET-Community-Nachbau-Guide-RC2.md#6-optional-mobiles-dashboard); [RC2-Web-Quellarchiv](https://github.com/dev1ngatsuko45/FORMRIVET-Control/releases/tag/v0.1.0-rc.2) |
+| 7 | Abnahme und Fehlersuche | [Testliste](FORMRIVET-Community-Nachbau-Guide-RC2.md#7-checkliste-und-hilfe-bei-problemen), [Sicherheit](SECURITY.md) |
 
 **Starte mit R2 und ohne Waage.** So lassen sich Fehler besser eingrenzen. Führe erst nach erfolgreichem lokalem Test weitere Integrationen durch. Drucker-Firmware nur kompatibel installieren, Drucker im Leerlauf, Backup vorher anlegen. Kein direktes Freigeben von Drucker-, VNC- oder Spoolman-Ports ins Internet.
 
@@ -56,7 +56,7 @@ Referenz: LCDWIKI ES3C40P, 4 Zoll, ESP32-S3, kapazitiver Touch, 16 MB Flash und 
 
 Die Waage A ist noch nicht durch eine erfolgreiche reale Kalibrierung und Kopplung bestätigt. Waage B bleibt ein separates Projekt. Für einen einfacheren Einstieg kannst du den Bestand auch ohne zusätzliche Waage pflegen.
 
-## Ordnerübersicht nach dem Entpacken der ZIP
+## Ordnerübersicht des enthaltenen RC1-Grundarchivs (unverändert)
 
 ```text
 FORMRIVET-Control/
@@ -78,4 +78,4 @@ FORMRIVET ist ein unabhängiges DIY-Projekt und kein offizielles Produkt von Any
 
 ## Status und Feedback
 
-RC1 enthält ausschließlich nachvollziehbare Quell- und Konstruktionsstände. Kein vorgeblicher vollständiger Flash-Build. Fehlerberichte sollten Boardrevision, Versionsnummer, Schritte und bereinigte Fehlermeldungen enthalten, **niemals Zugangsdaten, IP-Adressen oder personenbezogene Daten**. Siehe [Mitwirken](CONTRIBUTING.md).
+RC2 enthält nachvollziehbare Quellen, Konstruktionen und digitale Prüfnachweise plus kompilierte Kandidaten. Kein vorgeblicher hardwaregeprüfter Flash-Build; reale Geräteprüfung und produktiver Fernzugriff bleiben offen. Fehlerberichte sollten Boardrevision, Versionsnummer, Schritte und bereinigte Fehlermeldungen enthalten, **niemals Zugangsdaten, IP-Adressen oder personenbezogene Daten**. Siehe [Mitwirken](CONTRIBUTING.md).
